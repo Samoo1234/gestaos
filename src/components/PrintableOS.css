@@ -1,0 +1,87 @@
+/* Esconde o wrapper de impressão na tela normal */
+.print-wrapper {
+    display: none;
+}
+
+/* Estilos de impressão */
+@media print {
+
+    /* Esconde TUDO da página normal */
+    body>* {
+        display: none !important;
+    }
+
+    /* Mostra APENAS o wrapper de impressão */
+    .print-wrapper {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 99999;
+    }
+
+    /* Remove todas as margens do body */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Configuração da página A4 */
+    @page {
+        size: A4;
+        margin: 1.5cm;
+    }
+
+    /* Container principal */
+    .print-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        background: white;
+        color: black !important;
+    }
+
+    /* Garantir que grids funcionem */
+    .grid {
+        display: grid;
+    }
+
+    .grid-cols-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-cols-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .gap-4 {
+        gap: 1rem;
+    }
+
+    .gap-8 {
+        gap: 2rem;
+    }
+
+    /* Sections */
+    .print-section {
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+    }
+
+    .print-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Força impressão de backgrounds */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+}
